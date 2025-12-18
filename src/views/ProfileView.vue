@@ -23,7 +23,7 @@
       <div class="details">
         <div class="detail-item">
           <h3>Location</h3>
-          <p>Philippines</p>
+          <p>Quezon City, Philippines</p>
         </div>
         <div class="detail-item">
           <h3>Email</h3>

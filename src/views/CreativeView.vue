@@ -1,23 +1,17 @@
 <template>
   <div class="creative">
-    <h1>Creative Space</h1>
+    <h1>My Space</h1>
 
     <div class="grid">
       <!-- RESUME CARD -->
       <section class="card resume-card">
         <h2>Resume</h2>
-
-        <!-- Aesthetic preview -->
         <div v-if="!showResume" class="resume-preview">
           <p class="name">Mary Joyce D. Sumagang</p>
           <p class="subtitle">
-            Computer Engineering Student<br />
-            Aspiring engineer with a love for innovation
+            Computer Engineering Student
           </p>
-
-          <button class="read-more" @click="showResume = true">
-            Read more
-          </button>
+          <button class="read-more" @click="showResume = true">Read more</button>
         </div>
       </section>
 
@@ -29,6 +23,8 @@
           <span>🎮 Gaming</span>
           <span>🎧 Music</span>
           <span>🎨 Designing</span>
+          <span>🎬 Movies</span>
+          <span>🐶 Walking My Dog</span>
         </div>
       </section>
 
@@ -42,6 +38,10 @@
           <button @click="setMood('tired')">😴</button>
           <button @click="setMood('motivated')">🔥</button>
           <button @click="setMood('soft')">💗</button>
+          <button @click="setMood('excited')">🤩</button>
+          <button @click="setMood('chill')">😌</button>
+          <button @click="setMood('sassy')">😏</button>
+          <button @click="setMood('sleepy')">😪</button>
         </div>
       </section>
     </div>
@@ -52,7 +52,6 @@
         <button class="close-btn" @click="showResume = false">✕</button>
 
         <div class="resume-full">
-          <!-- Personal Information -->
           <p class="section-title">Personal Information</p>
           <p>
             <strong>Name:</strong> Mary Joyce D. Sumagang<br />
@@ -64,13 +63,11 @@
             <strong>Religion:</strong> Born Again, Christian
           </p>
 
-          <!-- Profile -->
           <p class="section-title">Profile</p>
           <p>
             I have three years of hands-on experience from my diploma course, and as a graduating student in my bachelor’s degree, I’ve developed a versatile skill set. I’m passionate about innovation and eager to use my knowledge to contribute to an organization’s success.
           </p>
 
-          <!-- Education -->
           <p class="section-title">Education</p>
           <p>
             <strong>Polytechnic University of the Philippines – Sta. Mesa, Manila</strong> (2023 – Present)<br />
@@ -81,18 +78,16 @@
             Diploma in Computer Engineering Technology
           </p>
 
-          <!-- Internship -->
           <p class="section-title">Internship</p>
           <p>
             <strong>Oriental Tin Can and Metal Sheet MFG.</strong> (May 2023 – September 2023)<br />
             Continuous Improvement Group Intern
             <ul>
-              <li>Supported interdepartmental communication and documentation processes, gaining experience in technical support and administrative tasks.</li>
-              <li>Assisted in organizing and tracking technical equipment and resources, enhancing my skills in data management and system organization.</li>
+              <li>Supported interdepartmental communication and documentation processes</li>
+              <li>Assisted in organizing and tracking technical equipment and resources</li>
             </ul>
           </p>
 
-          <!-- Work Experience -->
           <p class="section-title">Work Experience</p>
           <p>
             <strong>VXI Global Holdings</strong> (August 2025 – November 2025)<br />
@@ -100,23 +95,21 @@
             <ul>
               <li>Assisted customers with account-related concerns</li>
               <li>Handled account retention and cancellation requests</li>
-              <li>Offered retention solutions and promotions to help save customer accounts</li>
-              <li>Performed basic sales by presenting suitable products and offers to customers</li>
+              <li>Offered retention solutions and promotions</li>
+              <li>Performed basic sales by presenting suitable products</li>
             </ul>
           </p>
 
-          <!-- Projects -->
           <p class="section-title">Projects</p>
           <p>
             <strong>Cloud-Based Smart Trash Bin with Monitoring System</strong><br />
-            Developed a Cloud-Based Smart Trash Bin with a robotic sorting system for metal and plastic waste, paired with a monitoring system that sends notifications to personnel when the bins are full.
+            Developed a Cloud-Based Smart Trash Bin with a robotic sorting system and a monitoring system that sends notifications when bins are full.
           </p>
           <p>
             <strong>BREASY: Solar-Powered Portable Nebulizer with Health Monitoring App</strong><br />
-            A thesis study is currently underway, working on "BREASY: Solar-Powered Portable Nebulizer with a Health Monitoring App," combining nebulizer, solar power technology, and a mobile app for asthma relief and health tracking.
+            Working on a thesis study combining nebulizer, solar power, and a mobile app for asthma relief and health tracking.
           </p>
 
-          <!-- Training -->
           <p class="section-title">Training</p>
           <p>
             <strong>Computer System Servicing NCII (TESDA)</strong>
@@ -138,10 +131,14 @@ export default {
   },
   methods: {
     setMood(mood) {
-      if (mood === "happy") this.moodMessage = "Feeling happy today ✨"
-      if (mood === "tired") this.moodMessage = "A bit tired but still trying 😴"
-      if (mood === "motivated") this.moodMessage = "Motivated and focused 🔥"
-      if (mood === "soft") this.moodMessage = "Soft and calm energy 💗"
+      if (mood === "happy") this.moodMessage = "Feeling happy today ✨";
+      if (mood === "tired") this.moodMessage = "A bit tired but still trying 😴";
+      if (mood === "motivated") this.moodMessage = "Motivated and focused 🔥";
+      if (mood === "soft") this.moodMessage = "Soft and calm energy 💗";
+      if (mood === "excited") this.moodMessage = "Super excited today 🤩";
+      if (mood === "chill") this.moodMessage = "Feeling relaxed 😌";
+      if (mood === "sassy") this.moodMessage = "Feeling a little sassy 😏";
+      if (mood === "sleepy") this.moodMessage = "So sleepy… need a nap 😪";
     }
   }
 }
@@ -226,7 +223,6 @@ export default {
   box-shadow: 0 5px 15px rgba(0,0,0,0.1);
 }
 
-/* RESUME MODAL */
 .resume-modal {
   position: fixed;
   top: 0;
@@ -290,7 +286,6 @@ strong {
   font-weight: 600;
 }
 
-/* HOBBIES */
 .hobbies {
   display: flex;
   flex-wrap: wrap;
@@ -306,7 +301,6 @@ strong {
   font-weight: 500;
 }
 
-/* MINI APP */
 .mood {
   margin-bottom: 15px;
   color: var(--dark);
@@ -315,6 +309,7 @@ strong {
 .moods {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 12px;
 }
 

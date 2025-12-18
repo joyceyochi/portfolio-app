@@ -1,12 +1,15 @@
 <template>
-  <div class="contact">
-    <h1>Contact Me</h1>
-    <form @submit.prevent="sendMessage">
-      <input v-model="name" placeholder="Name" required />
-      <input v-model="email" type="email" placeholder="Email" required />
-      <textarea v-model="message" placeholder="Message" required></textarea>
-      <button type="submit">Send</button>
-    </form>
+  <div class="contact-wrapper">
+    <div class="contact-page">
+      <h1>Get in Touch</h1>
+      <p class="subtitle">I’d love to hear from you! Drop me a message below.</p>
+      <form @submit.prevent="sendMessage">
+        <input v-model="name" type="text" placeholder="Your Name" required />
+        <input v-model="email" type="email" placeholder="Your Email" required />
+        <textarea v-model="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
   </div>
 </template>
 
@@ -22,83 +25,127 @@ export default {
   },
   methods: {
     sendMessage() {
-      alert(`Thanks ${this.name}, your message has been sent!`)
-      this.name = ""
-      this.email = ""
-      this.message = ""
+      alert(`Thanks ${this.name}, your message has been sent! ✨`);
+      this.name = "";
+      this.email = "";
+      this.message = "";
     }
   }
 }
 </script>
 
 <style>
-.contact {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 60px 20px;
-  min-height: 100vh;
-  background: linear-gradient(135deg, #fff7f0, #f0fff6);
-  font-family: 'Poppins', sans-serif;
+:root {
+  --pink: #ffdde1;
+  --green: #c1f0b4;
+  --dark: #3a6351;
+  --gray: #6b7280;
 }
 
-.contact h1 {
-  font-size: 36px;
-  color: #3a6351;
-  margin-bottom: 40px;
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+.contact-wrapper {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #fff7f0, #f0fff6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contact-page {
+  width: 400px;
+  height: 400px;
+  padding: 30px;
+  border-radius: 25px;
+  background: #ffffff;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transform: translateY(30px); /* slightly lower */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-page:hover {
+  transform: translateY(25px);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.2);
+}
+
+.contact-page h1 {
+  text-align: center;
+  font-size: 28px;
+  color: var(--dark);
+  margin-bottom: 8px;
   text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
 }
 
-.contact form {
-  background: #ffffffcc; /* semi-transparent white */
-  backdrop-filter: blur(10px);
-  border-radius: 25px;
-  padding: 40px 30px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+.contact-page .subtitle {
+  text-align: center;
+  font-size: 13px;
+  color: var(--dark);
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+
+.contact-page form {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  max-width: 450px;
+  gap: 12px;
 }
 
-input, textarea {
-  margin-bottom: 20px;
-  padding: 15px 20px;
-  border: none;
+.contact-page input,
+.contact-page textarea {
+  padding: 12px;
   border-radius: 15px;
-  background: #f0f7f4;
-  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.05);
-  font-size: 16px;
-  transition: all 0.3s ease;
+  border: 1px solid rgba(0,0,0,0.2);
+  background: #fdfdfd;
+  color: var(--dark);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: inset 2px 2px 6px rgba(0,0,0,0.07), inset -2px -2px 6px rgba(255,255,255,0.3);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
-input:focus, textarea:focus {
+.contact-page input::placeholder,
+.contact-page textarea::placeholder {
+  color: var(--gray);
+  opacity: 0.8;
+}
+
+.contact-page input:focus,
+.contact-page textarea:focus {
   outline: none;
-  background: #e0f3ea;
-  box-shadow: 0 0 10px rgba(58,99,81,0.3);
+  background: #ffffff;
+  box-shadow: inset 2px 2px 8px rgba(0,0,0,0.12), inset -2px -2px 8px rgba(255,255,255,0.35);
 }
 
-textarea {
-  min-height: 120px;
+.contact-page textarea {
   resize: none;
+  height: 80px;
 }
 
-button {
-  padding: 15px;
+.contact-page button {
+  padding: 12px;
   border: none;
   border-radius: 20px;
-  background: linear-gradient(135deg, #ffdde1, #c1f0b4);
-  color: #3a6351;
-  font-size: 18px;
+  background: linear-gradient(135deg, var(--pink), var(--green));
+  color: var(--dark);
   font-weight: 600;
+  font-size: 14px;
   cursor: pointer;
-  transition: all 0.3s ease;
   box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
 }
 
-button:hover {
+.contact-page button:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-  background: linear-gradient(135deg, #c1f0b4, #ffdde1);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
 }
 </style>

@@ -17,7 +17,7 @@
     </aside>
 
     <!-- Main content -->
-    <main class="content">
+    <main :class="['content', $route.name === 'ContactView' ? 'plain-bg' : '']">
       <router-view />
     </main>
   </div>
@@ -32,24 +32,22 @@ export default {
 <style>
 .dashboard {
   display: flex;
-  height: 100vh; /* Full viewport height */
+  height: 100vh;
   font-family: 'Poppins', sans-serif;
-  background: #f9f7f6;
-  overflow: hidden; /* Prevent dashboard from scrolling */
+  overflow: hidden;
 }
 
 /* Sidebar */
 .sidebar {
   width: 250px;
-  background: linear-gradient(180deg, #ffdde1, #c1f0b4); /* soft pink + soft green */
+  background: linear-gradient(180deg, #ffdde1, #c1f0b4);
   padding: 30px 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   border-radius: 0 30px 30px 0;
   box-shadow: 5px 0 20px rgba(0,0,0,0.1);
-  transition: all 0.3s ease;
-  position: fixed; /* Always visible */
+  position: fixed;
   top: 0;
   left: 0;
   bottom: 0;
@@ -82,7 +80,6 @@ export default {
   transform: translateX(5px);
 }
 
-/* Sidebar footer */
 .sidebar-footer {
   text-align: center;
   font-size: 12px;
@@ -92,16 +89,21 @@ export default {
 /* Main content */
 .content {
   flex: 1;
-  margin-left: 250px; /* Offset for sidebar */
+  margin-left: 250px;
   padding: 50px;
-  background: linear-gradient(135deg, #fff7f0, #f0fff6); /* soft bg */
-  overflow-y: auto; /* Only content scrolls */
+  background: linear-gradient(135deg, #fff7f0, #f0fff6); /* default gradient */
+  overflow-y: auto;
   height: 100vh;
   border-radius: 0 0 0 30px;
-  transition: all 0.3s ease;
+  box-sizing: border-box;
 }
 
-/* Scrollbar styling for content */
+/* Plain background for contact page */
+.content.plain-bg {
+  background: #f9f7f6; /* soft neutral background for better aesthetics */
+}
+
+/* Scrollbar */
 .content::-webkit-scrollbar {
   width: 8px;
 }
